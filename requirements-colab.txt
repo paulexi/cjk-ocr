@@ -3,4 +3,3 @@ rapidocr==3.10.0
 onnxruntime==1.29.0
 pypdfium2==5.14.0
 opencc-python-reimplemented==0.1.7
-gradio==6.33.0

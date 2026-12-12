@@ -12,8 +12,9 @@ This is the pipeline behind the hosted [CJK Document OCR Actor on Apify](https:/
 ## Try it
 
 - **In the browser, nothing to install:** open the notebook in Colab (button above) and choose
-  *Runtime → Run all*. It installs the packages, downloads the models and opens a small web app
-  where you can upload a page. Everything runs in your own Colab runtime.
+  *Runtime → Run all*. It installs the packages and downloads the models (about a minute), reads a
+  sample page, then shows an upload button for your own image or PDF. Everything runs in your own
+  Colab runtime, on your own Google account's free quota.
 - **Locally:**
 
   ```bash
@@ -58,7 +59,7 @@ Missing punctuation between columns of old letterpress books is the largest rema
 
 - `src/` — the OCR pipeline (`ocr.py` entry point `ocr_page`, `layout.py` reading order and tables,
   `lang.py` language and script, `ndl.py` NDLOCR-Lite wrapper, `documents.py` image/PDF pages).
-- `app.py` — Gradio web demo; `demo.ipynb` — Colab notebook.
+- `app.py` — Gradio web demo for running locally; `demo.ipynb` — Colab notebook.
 - `scripts/` — download NDLOCR-Lite's code and models, the PP-OCRv6 medium model and the sample
   pages, each pinned and checked by SHA256 (`setup_models.sh` runs them all).
 
