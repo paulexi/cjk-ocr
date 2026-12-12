@@ -112,7 +112,12 @@ with gr.Blocks(title="CJK Document OCR — vertical text & tables", analytics_en
               concurrency_limit=1, api_visibility="undocumented")
 
 def launch(**kwargs):
-    """Load the models, then start the web UI (inline in Colab/Jupyter)."""
+    """Load the models, then start the web UI (inline in Colab/Jupyter).
+
+    No public share link by default: in Colab the app is shown through Colab's own connection,
+    so uploads go only to your runtime. Pass share=True to get a temporary public gradio.live URL.
+    """
+    kwargs.setdefault("share", False)
     ocr.warmup()
     return demo.queue(max_size=10).launch(footer_links=["gradio"], **kwargs)
 
